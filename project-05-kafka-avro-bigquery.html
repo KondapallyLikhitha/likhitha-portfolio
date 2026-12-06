@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>05 · Kafka Avro to BigQuery – Schema Management — Kondapally Likhitha</title>
+<meta name="description" content="Kafka-based data ingestion into BigQuery focused on Avro schema compatibility, BigQuery DDL structures, INT64 RawingestionDttm timestamp handling, and null partition timestamp troubleshooting.">
+<meta name="author" content="Kondapally Likhitha">
+<meta property="og:type" content="website">
+<meta property="og:title" content="05 · Kafka Avro to BigQuery – Schema Management — Kondapally Likhitha">
+<meta property="og:description" content="Kafka-based data ingestion into BigQuery focused on Avro schema compatibility, BigQuery DDL structures, INT64 RawingestionDttm timestamp handling, and null partition timestamp troubleshooting.">
+<meta name="theme-color" content="#07111F">
+<link rel="icon" href="likhitha-square.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,300..600,0..1,0&display=block" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav"><div class="wrap nav-in">
+  <a href="index.html" class="brand"><img src="likhitha-square.jpg" alt="">Kondapally Likhitha</a>
+  <button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span class="ms">menu</span></button>
+  <nav class="nav-links">
+    <a href="index.html#approach">Approach</a><a href="index.html#projects">Projects</a><a href="index.html#skills">Skills</a>
+    <a href="index.html#experience">Experience</a><a href="index.html#certifications">Certifications</a>
+    <a href="index.html#contact" class="btn btn-primary"><span class="ms">mail</span>Contact</a>
+  </nav>
+</div></header>
+<main>
+<section class="phero"><div class="wrap">
+ <a class="back" href="index.html#projects"><span class="ms">arrow_back</span>All projects</a>
+ <span class="pnum">PROJECT 05 / 08</span>
+ <div class="pcat"><span>Schema Governance</span><span class="ok"><span class="ms">check_circle</span>Implemented &amp; supported</span></div>
+ <h1>Kafka Avro to BigQuery – Schema Management</h1>
+ <p class="lead">Kafka-based data ingestion into BigQuery focused on Avro schema compatibility, BigQuery DDL structures, INT64 RawingestionDttm timestamp handling, and null partition timestamp troubleshooting.</p>
+ <div class="chips"><span class="chip"><i class="lg i-avro" aria-hidden="true"></i>Apache Avro</span><span class="chip"><i class="lg i-kafka" aria-hidden="true"></i>Apache Kafka</span><span class="chip"><i class="lg tile" style="--c:#0F172A" aria-hidden="true"><span class="ms">sync_alt</span></i>Kafka Sink Connector</span><span class="chip"><i class="lg i-bigquery" aria-hidden="true"></i>BigQuery</span><span class="chip"><i class="lg i-sql" aria-hidden="true"></i>SQL</span></div>
+ <div class="facts"><div><b>6</b><span>pipeline stages</span></div><div><b>5</b><span>technologies</span></div></div>
+</div></section>
+
+<div class="wrap"><div class="op">
+ <div class="card opc"><span class="ms c-blue">flag</span><h3>Business objective</h3><p>Maintain consistent data types and schema compatibility between Avro-encoded Kafka messages and target BigQuery tables.</p></div>
+ <div class="card opc"><span class="ms c-amber">report</span><h3>Business problem</h3><p>Type mismatches between Avro schemas and BigQuery columns—especially around ingestion timestamps and partitioning—can break sink connectors or cause null partition records.</p></div>
+</div></div>
+
+<section class="section" style="padding-bottom:60px"><div class="wrap">
+ <div class="head"><span class="kicker"><span class="ms">account_tree</span>Architecture</span><h2>How the data flows</h2>
+ <p>Press play to follow a record through every service, or click a step to see what goes in and what comes out.</p></div>
+ <div class="arch">
+  <div class="arch-bar"><span class="note">6 steps, left to right · click any step</span><button class="play" type="button"><span class="ms">play_circle</span>Play data flow</button></div>
+  <div class="diagram"><button type="button" class="dnode" aria-pressed="false"><span class="box"><i class="lg i-avro" aria-hidden="true"></i><span class="n">1</span></span><span class="rl">SOURCE</span><span class="nm">Source Data</span><template><span class="box"><i class="lg i-avro" aria-hidden="true"></i></span><div><div class="rl">Step 1 of 6 · Source</div><h3>Source Data</h3><p>Produces domain records including ingestion timestamp metadata.</p></div><div class="io"><div><small><span class="ms">input</span>Input</small>Upstream enterprise records</div><div><small><span class="ms">output</span>Output</small>Typed event fields</div></div></template></button><span class="conn" aria-hidden="true"></span><button type="button" class="dnode" aria-pressed="false"><span class="box"><i class="lg i-avro" aria-hidden="true"></i><span class="n">2</span></span><span class="rl">CONTRACT</span><span class="nm">Avro Schema</span><template><span class="box"><i class="lg i-avro" aria-hidden="true"></i></span><div><div class="rl">Step 2 of 6 · Contract</div><h3>Avro Schema</h3><p>Enforces field types and compatibility rules, mapping RawingestionDttm as INT64.</p></div><div class="io"><div><small><span class="ms">input</span>Input</small>Record structure definition</div><div><small><span class="ms">output</span>Output</small>Validated Avro schema</div></div></template></button><span class="conn" aria-hidden="true"></span><button type="button" class="dnode" aria-pressed="false"><span class="box"><i class="lg i-kafka" aria-hidden="true"></i><span class="n">3</span></span><span class="rl">STREAM</span><span class="nm">Kafka Topics</span><template><span class="box"><i class="lg i-kafka" aria-hidden="true"></i></span><div><div class="rl">Step 3 of 6 · Stream</div><h3>Kafka Topics</h3><p>Transports Avro-encoded messages with consistent schema contracts.</p></div><div class="io"><div><small><span class="ms">input</span>Input</small>Avro-serialized messages</div><div><small><span class="ms">output</span>Output</small>Schema-validated topic events</div></div></template></button><span class="conn" aria-hidden="true"></span><button type="button" class="dnode" aria-pressed="false"><span class="box"><i class="lg tile" style="--c:#0F172A" aria-hidden="true"><span class="ms">sync_alt</span></i><span class="n">4</span></span><span class="rl">CONNECTOR</span><span class="nm">BigQuery Sink Connector</span><template><span class="box"><i class="lg tile" style="--c:#0F172A" aria-hidden="true"><span class="ms">sync_alt</span></i></span><div><div class="rl">Step 4 of 6 · Connector</div><h3>BigQuery Sink Connector</h3><p>Maps Avro fields to BigQuery table columns during streaming ingestion.</p></div><div class="io"><div><small><span class="ms">input</span>Input</small>Avro topic messages</div><div><small><span class="ms">output</span>Output</small>BigQuery table rows</div></div></template></button><span class="conn" aria-hidden="true"></span><button type="button" class="dnode" aria-pressed="false"><span class="box"><i class="lg i-bigquery" aria-hidden="true"></i><span class="n">5</span></span><span class="rl">WAREHOUSE</span><span class="nm">BigQuery Tables</span><template><span class="box"><i class="lg i-bigquery" aria-hidden="true"></i></span><div><div class="rl">Step 5 of 6 · Warehouse</div><h3>BigQuery Tables</h3><p>Target tables defined via SQL DDL with safe schema evolution and INT64 timestamp columns.</p></div><div class="io"><div><small><span class="ms">input</span>Input</small>Connector write stream</div><div><small><span class="ms">output</span>Output</small>Partitioned BigQuery tables</div></div></template></button><span class="conn" aria-hidden="true"></span><button type="button" class="dnode" aria-pressed="false"><span class="box"><i class="lg i-bigquery" aria-hidden="true"></i><span class="n">6</span></span><span class="rl">GOVERNANCE</span><span class="nm">Validation &amp; Troubleshooting</span><template><span class="box"><i class="lg i-bigquery" aria-hidden="true"></i></span><div><div class="rl">Step 6 of 6 · Governance</div><h3>Validation &amp; Troubleshooting</h3><p>SQL validation checks identify and resolve null partition timestamp issues.</p></div><div class="io"><div><small><span class="ms">input</span>Input</small>Ingested rows &amp; partition metadata</div><div><small><span class="ms">output</span>Output</small>Verified non-null partitions</div></div></template></button></div>
+  <div class="detail" aria-live="polite"></div>
+  <details class="more"><summary>Show all stage details<span class="ms">expand_more</span></summary><div class="rows"><div class="srow"><span class="box"><i class="lg i-avro" aria-hidden="true"></i></span><div><h4><small>01</small>Source Data</h4><p>Produces domain records including ingestion timestamp metadata.</p></div><div class="io2"><div><b>IN</b>Upstream enterprise records</div><div><b>OUT</b>Typed event fields</div></div></div><div class="srow"><span class="box"><i class="lg i-avro" aria-hidden="true"></i></span><div><h4><small>02</small>Avro Schema</h4><p>Enforces field types and compatibility rules, mapping RawingestionDttm as INT64.</p></div><div class="io2"><div><b>IN</b>Record structure definition</div><div><b>OUT</b>Validated Avro schema</div></div></div><div class="srow"><span class="box"><i class="lg i-kafka" aria-hidden="true"></i></span><div><h4><small>03</small>Kafka Topics</h4><p>Transports Avro-encoded messages with consistent schema contracts.</p></div><div class="io2"><div><b>IN</b>Avro-serialized messages</div><div><b>OUT</b>Schema-validated topic events</div></div></div><div class="srow"><span class="box"><i class="lg tile" style="--c:#0F172A" aria-hidden="true"><span class="ms">sync_alt</span></i></span><div><h4><small>04</small>BigQuery Sink Connector</h4><p>Maps Avro fields to BigQuery table columns during streaming ingestion.</p></div><div class="io2"><div><b>IN</b>Avro topic messages</div><div><b>OUT</b>BigQuery table rows</div></div></div><div class="srow"><span class="box"><i class="lg i-bigquery" aria-hidden="true"></i></span><div><h4><small>05</small>BigQuery Tables</h4><p>Target tables defined via SQL DDL with safe schema evolution and INT64 timestamp columns.</p></div><div class="io2"><div><b>IN</b>Connector write stream</div><div><b>OUT</b>Partitioned BigQuery tables</div></div></div><div class="srow"><span class="box"><i class="lg i-bigquery" aria-hidden="true"></i></span><div><h4><small>06</small>Validation &amp; Troubleshooting</h4><p>SQL validation checks identify and resolve null partition timestamp issues.</p></div><div class="io2"><div><b>IN</b>Ingested rows &amp; partition metadata</div><div><b>OUT</b>Verified non-null partitions</div></div></div></div></details>
+ </div>
+</div></section>
+
+<section class="section" style="padding-top:40px"><div class="wrap two">
+ <div class="card panel"><h3><span class="ms" style="color:#0B7F74">engineering</span>What I built</h3><p>My technical contributions to this project</p><ul class="contrib"><li><span class="ms">check</span><span>Performed Avro-to-BigQuery data type mapping and schema compatibility analysis.</span></li><li><span class="ms">check</span><span>Worked with the <code>RawingestionDttm</code> field using <code>INT64</code> for the ingestion timestamp column.</span></li><li><span class="ms">check</span><span>Authored BigQuery SQL DDL and managed safe schema modifications without breaking active streams.</span></li><li><span class="ms">check</span><span>Investigated and resolved null partition timestamp issues during data ingestion troubleshooting.</span></li></ul></div>
+ <div class="card panel"><h3><span class="ms" style="color:var(--blue)">layers</span>Tech stack</h3><p>Services used in this pipeline</p><div class="stack"><div class="sk"><span class="box"><i class="lg i-avro" aria-hidden="true"></i></span><div><b>Apache Avro</b></div></div><div class="sk"><span class="box"><i class="lg i-kafka" aria-hidden="true"></i></span><div><b>Apache Kafka</b></div></div><div class="sk"><span class="box"><i class="lg tile" style="--c:#0F172A" aria-hidden="true"><span class="ms">sync_alt</span></i></span><div><b>Kafka Sink Connector</b></div></div><div class="sk"><span class="box"><i class="lg i-bigquery" aria-hidden="true"></i></span><div><b>BigQuery</b></div></div><div class="sk"><span class="box"><i class="lg i-sql" aria-hidden="true"></i></span><div><b>SQL</b></div></div></div></div>
+</div></section>
+
+<section class="section" style="padding-top:0;padding-bottom:40px"><div class="wrap"><div class="pn"><a href="project-04-vendor-api-serverless.html"><span class="ms">arrow_back</span><div><small>Previous · 04</small><b>Vendor API Automation</b></div></a><a class="nx" href="project-06-cloud-logging-power-bi.html"><div><small>Next · 06</small><b>Cloud Logging &amp; Power BI</b></div><span class="ms">arrow_forward</span></a></div></div></section>
+</main>
+<section class="section" id="contact" style="padding-top:40px"><div class="wrap">
+ <div class="cta rv">
+  <img src="likhitha-square.jpg" alt="Kondapally Likhitha">
+  <div><h2>Let's build reliable data platforms together.</h2>
+   <p>GCP Data Engineer with 2.5 years at Accenture across Healthcare, Insurance and Finance. Open to roles in Bengaluru, Pune and Hyderabad.</p>
+   <p class="mailline"><a href="mailto:likhitha.kondapalli.2003@gmail.com">likhitha.kondapalli.2003@gmail.com</a><button type="button" class="copy" data-copy="likhitha.kondapalli.2003@gmail.com"><span class="ms">content_copy</span>Copy</button></p></div>
+  <div class="cta-a">
+   <a class="btn btn-primary" href="mailto:likhitha.kondapalli.2003@gmail.com"><span class="ms">mail</span>Email me</a>
+   <a class="btn btn-ghost" href="https://www.linkedin.com/in/kondapally-likhitha-dataengineer" target="_blank" rel="noopener"><span class="ms">person</span>LinkedIn</a>
+   <a class="btn btn-ghost" href="Kondapally-Likhitha-Resume.pdf" download="Kondapally-Likhitha-Resume.pdf"><span class="ms">download</span>Download résumé</a>
+  </div>
+ </div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Kondapally Likhitha</span><a href="mailto:likhitha.kondapalli.2003@gmail.com" style="color:var(--blue)">likhitha.kondapalli.2003@gmail.com</a></div></footer>
+<script src="app.js"></script>
+</body></html>
